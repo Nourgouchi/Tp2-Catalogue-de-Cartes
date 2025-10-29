@@ -1,0 +1,26 @@
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { CardList } from './components/CardList';
+import DetailScreen from './components/DetailScreen';
+
+const Stack = createNativeStackNavigator();
+
+export default function App() {
+  return (
+    <NavigationContainer>
+      <Stack.Navigator>
+        <Stack.Screen 
+          name="Home" 
+          component={CardList}
+          options={{ title: 'Catalogue de Cartes' }}
+        />
+        <Stack.Screen 
+          name="Detail" 
+          component={DetailScreen}
+          options={{ title: 'Détails' }}
+        />
+      </Stack.Navigator>
+    </NavigationContainer>
+  );
+}
